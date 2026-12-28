@@ -70,6 +70,7 @@ int main(int ac, char **av)
 	int key;
 	char buffer[1];
 	char *get_key;
+
 	while (read(in_file, buffer, 1))
 	{
 		get_key = catch_key(key_file);
@@ -77,4 +78,7 @@ int main(int ac, char **av)
 		unecrypt(key, buffer);
 		free(get_key);
 	}
+	close(in_file);
+	close(key_file);
+	return (0);
 }

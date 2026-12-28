@@ -94,5 +94,10 @@ int main(int ac, char **av)
 	FILE *key = fopen(key_file, "a");
 	while (fgets(buffer, sizeof(buffer), fp))
 		random_numbers(buffer, output, key);
+	free(out_file);
+	free(key_file);
+	fclose(output);
+	fclose(key);
+	fclose(fp);
 	return (0);
 }
